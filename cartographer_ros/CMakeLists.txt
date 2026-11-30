@@ -29,6 +29,7 @@ endif()
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 find_package(absl REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 find_package(builtin_interfaces REQUIRED)
 find_package(cartographer REQUIRED)
 find_package(cartographer_ros_msgs REQUIRED)
@@ -120,6 +121,7 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
   ${visualization_msgs_TARGETS}
 )
 target_link_libraries(${PROJECT_NAME} PRIVATE
+  ament_index_cpp::ament_index_cpp
   ${CAIRO_LIBRARIES}
   pcl_common
   ${std_msgs_TARGETS}

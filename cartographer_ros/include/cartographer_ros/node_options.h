@@ -19,6 +19,7 @@
 
 #include <string>
 #include <tuple>
+#include <vector>
 
 #include "cartographer/common/lua_parameter_dictionary.h"
 #include "cartographer/common/port.h"
@@ -42,6 +43,11 @@ struct NodeOptions {
 
 NodeOptions CreateNodeOptions(
     ::cartographer::common::LuaParameterDictionary* lua_parameter_dictionary);
+
+// Directories searched for Lua configuration files: 'configuration_directory',
+// then Cartographer's stock configuration files.
+std::vector<std::string> ConfigurationDirectories(
+    const std::string& configuration_directory);
 
 std::tuple<NodeOptions, TrajectoryOptions> LoadOptions(
     const std::string& configuration_directory,

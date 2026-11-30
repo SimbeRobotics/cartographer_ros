@@ -16,8 +16,10 @@
 
 #include "cartographer_ros/node_options.h"
 
+#include <filesystem>
 #include <vector>
 
+#include "ament_index_cpp/get_package_prefix.hpp"
 #include "cartographer/common/configuration_file_resolver.h"
 #include "cartographer/mapping/map_builder_interface.h"
 #include "glog/logging.h"
@@ -55,12 +57,24 @@ NodeOptions CreateNodeOptions(
   return options;
 }
 
+std::vector<std::string> ConfigurationDirectories(
+    const std::string& configuration_directory) {
+  // Cartographer compiles its install prefix into the stock configuration
+  // directory it always searches, so that path is gone once the install tree
+  // is moved. With a merged install the stock files sit under this package's
+  // prefix, wherever that is now.
+  std::filesystem::path prefix;
+  ament_index_cpp::get_package_prefix("cartographer_ros", prefix);
+  return {configuration_directory,
+          (prefix / "share" / "cartographer" / "configuration_files").string()};
+}
+
 std::tuple<NodeOptions, TrajectoryOptions> LoadOptions(
     const std::string& configuration_directory,
     const std::string& configuration_basename) {
   auto file_resolver =
       absl::make_unique<cartographer::common::ConfigurationFileResolver>(
-          std::vector<std::string>{configuration_directory});
+          ConfigurationDirectories(configuration_directory));
   const std::string code =
       file_resolver->GetFileContentOrDie(configuration_basename);
   cartographer::common::LuaParameterDictionary lua_parameter_dictionary(
