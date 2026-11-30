@@ -34,6 +34,7 @@
 #include "cartographer/sensor/range_data.h"
 #include "cartographer/transform/transform_interpolation_buffer.h"
 #include "cartographer_ros/msg_conversion.h"
+#include "cartographer_ros/node_options.h"
 #include "cartographer_ros/ros_map_writing_points_processor.h"
 #include "cartographer_ros/time_conversion.h"
 #include "cartographer_ros/urdf_reader.h"
@@ -82,7 +83,7 @@ std::unique_ptr<carto::common::LuaParameterDictionary> LoadLuaDictionary(
     const std::string& configuration_basename) {
   auto file_resolver =
       absl::make_unique<carto::common::ConfigurationFileResolver>(
-          std::vector<std::string>{configuration_directory});
+          ConfigurationDirectories(configuration_directory));
 
   const std::string code =
       file_resolver->GetFileContentOrDie(configuration_basename);
